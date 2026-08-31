@@ -1,54 +1,97 @@
 # Snack
 
-**A session-scoped repo cockpit for macOS.**
-Remote is the source of truth. Local is a cache.
+<div align="center">
+  <p><strong>Run coding agents in isolated, session-scoped Git workspaces on macOS.</strong></p>
+  <p>Open any GitHub repo, work in parallel, and let Snack manage the clones.</p>
+</div>
 
-Open a session and the repo clones itself. Close the last session and the local copy goes
-away. Your disk converges on what you are actually working on — not on every repo you
-cloned once and forgot.
+<p align="center">
+  <a href="https://github.com/saroby/homebrew-snack/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/saroby/homebrew-snack?display_name=tag&amp;sort=semver"></a>
+  <a href="https://github.com/saroby/homebrew-snack/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/saroby/homebrew-snack/total?label=downloads"></a>
+  <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&amp;logoColor=white">
+  <img alt="Developer ID signed and Apple notarized" src="https://img.shields.io/badge/Apple-notarized-2ea44f">
+</p>
 
-```bash
+Snack is a native Mac workspace for developers who move between many repositories or run
+multiple coding agents at once. Opening a session creates an on-demand clone and an isolated
+Git worktree. When a repository has no active session or scheduled job, Snack safely removes
+the local clone, so disk usage tracks the work you are doing now instead of every repository
+you once opened.
+
+## Install
+
+```sh
 brew install --cask saroby/snack/snack
 ```
 
-One command. It adds the tap and installs the app.
+That fully qualified command adds this tap, installs Snack, and trusts only the Snack cask—not
+every current or future item in the tap.
 
-> Homebrew does not load casks from third-party taps until you approve them, so it asks once
-> during install. Approve it up front instead with `brew trust --cask saroby/snack/snack`.
+[Latest release](https://github.com/saroby/homebrew-snack/releases/latest) ·
+[All releases](https://github.com/saroby/homebrew-snack/releases) ·
+[Report an issue](https://github.com/saroby/homebrew-snack/issues)
 
-## Why
+## Why Snack
 
-- **No stale checkouts.** A repo lives on disk while a session is open and not a minute
-  longer. Nothing to prune, nothing to remember.
-- **Sessions are isolated.** Each one gets its own working tree, so parallel work on the same
-  repo never fights over a single checkout.
-- **Disk that stays honest.** Storage tracks your active work instead of accumulating years
-  of it.
+- **Parallel work without checkout collisions.** Every session gets its own Git worktree,
+  even when several sessions use the same repository.
+- **Only active work stays on disk.** Repositories clone when needed and clean up when their
+  last session and scheduled job are gone.
+- **Coding agents fit the workspace.** Run Claude, Codex, or your own commands in embedded
+  terminals and see which sessions are active or waiting for input.
+- **Context stays beside the work.** Keep terminal, Git changes, files, browser tabs, and
+  notes together instead of rebuilding the same window layout for every task.
+- **Cleanup is guarded.** Snack warns about uncommitted or unpushed work and preserves useful
+  ignored files before removing a clone.
+
+## How it works
+
+1. Connect the GitHub CLI account you already use.
+2. Open a repository. Snack creates a blobless clone and an isolated worktree for the session.
+3. Work directly or launch a coding agent in the embedded terminal.
+4. Close the session when done. Snack guards unfinished work and reclaims an idle clone safely.
+
+The remote repository stays the source of truth. Local clones are disposable caches; sessions
+and scheduled jobs are the things that keep them alive.
 
 ## Requirements
 
 - macOS 14 Sonoma or later
-- Apple silicon or Intel
+- Apple Silicon
+- [GitHub CLI](https://cli.github.com) installed and signed in with `gh auth login`
+- Claude or Codex CLI only if you want to use that provider; Snack does not bundle either one
 
-## Managing the install
+## Update or uninstall
 
-```bash
-brew upgrade --cask snack            # update
-brew uninstall --cask snack          # remove
-brew uninstall --zap --cask snack    # remove, including app data
+```sh
+brew upgrade --cask saroby/snack/snack
+brew uninstall --cask saroby/snack/snack
+brew uninstall --zap --cask saroby/snack/snack  # also remove Snack app data
 ```
 
-Snack does not replace itself. It checks GitHub Releases and shows a banner when a newer
-version exists; the upgrade itself is `brew upgrade --cask snack`. That keeps Homebrew's view
-of the installed version and the app on disk from drifting apart.
+Snack checks this repository's GitHub Releases and shows an in-app update notice. Homebrew
+remains the only updater, so the app on disk and Homebrew's installed-version record stay in
+sync.
 
-## What lives here
+## Security and distribution
 
-This is the distribution repo: the cask manifest in `Casks/snack.rb` plus the notarized
-`.dmg` attached to each release. `version` and `sha256` are rewritten by the release
-pipeline. The application source lives in a private repository.
+Every release is signed with an Apple Developer ID, notarized by Apple, and published as a
+stapled DMG. Homebrew verifies the download against the SHA-256 value in
+[`Casks/snack.rb`](Casks/snack.rb) before installation.
+
+Snack stores its local state under `~/Library/Application Support/Snack/` by default. It does
+not require you to move or reorganize existing project folders.
+
+## About this repository
+
+This public repository is Snack's distribution channel: it contains the Homebrew cask and the
+notarized DMG attached to each release. The release pipeline updates the cask version and
+checksum together. The application source is maintained in a private repository.
+
+Found Snack useful? [Star this repository](https://github.com/saroby/homebrew-snack) so other
+developers juggling multiple repositories can find it.
 
 ## License
 
-The cask manifest in this repository is available under the [MIT License](LICENSE).
-Snack itself is distributed under its own terms.
+The cask manifest in this repository is available under the [MIT License](LICENSE). Snack
+itself is distributed under its own terms.

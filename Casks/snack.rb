@@ -24,6 +24,7 @@ cask "snack" do
   # 없으면 brew 가 Sparkle 이 갈아끼운 앱을 구버전으로 되돌린다.
 
   depends_on macos: :sonoma
+  depends_on arch: :arm64
 
   app "Snack.app"
 
