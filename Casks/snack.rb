@@ -2,8 +2,8 @@ cask "snack" do
   # version 과 sha256 은 릴리스마다 소스 레포의 scripts/release.sh 가 gh API 로
   # 갈아끼운다(`make release`). 손으로 고치지 않는다 — 손으로 고치면 릴리스에
   # 올라간 DMG 의 해시와 어긋나 `brew install` 이 체크섬 불일치로 멈춘다.
-  version "0.0.8"
-  sha256 "54a446b474a0a616bac8e90a3499f7338220b594d3c2bbbd2424b183745c3f3c"
+  version "0.0.9"
+  sha256 "5975f00c205d73527c4d6a2de3583fe0c6cea62b526c2a2643f8e23ce3c0142e"
 
   url "https://github.com/saroby/homebrew-snack/releases/download/v#{version}/Snack-#{version}.dmg",
       verified: "github.com/saroby/homebrew-snack/"
