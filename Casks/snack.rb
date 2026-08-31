@@ -8,7 +8,7 @@ cask "snack" do
   url "https://github.com/saroby/homebrew-snack/releases/download/v#{version}/Snack-#{version}.dmg",
       verified: "github.com/saroby/homebrew-snack/"
   name "Snack"
-  desc "Session-scoped repo cockpit — clones on open, cleans up on close"
+  desc "Isolated Git workspaces for parallel coding-agent sessions"
   homepage "https://github.com/saroby/homebrew-snack"
 
   # `brew livecheck snack` 이 최신 릴리스 태그를 보고 이 cask 가 뒤처졌는지 알려준다.
