@@ -1,0 +1,20 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Snack</title>
+        <item>
+            <title>0.0.11</title>
+            <pubDate>Fri, 02 Oct 2026 23:51:20 +0900</pubDate>
+            <sparkle:fullReleaseNotesLink>https://github.com/saroby/homebrew-snack/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>0.0.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/saroby/homebrew-snack/releases/download/v0.0.11/Snack-0.0.11.dmg" length="34329624" type="application/octet-stream" sparkle:edSignature="GAW6CQ3Hrw3ovq7WRuin9UsiHoj/adsBMX9kIXtZLwZ1Vho6lJBnwDu7znMdM/1h0HWQuvLrZQYXxiTUPyRdCA=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: Q+RZPf6KE5mVRz1izkeA9mA7otSXElBXN+r7WtGDY9Wi1nPXGUZqzv/cpdbvOqEOhs4sKU+hVntWqsKX/vFkDg==
+length: 1247
+-->
