@@ -6,6 +6,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Snack</title>
         <item>
+            <title>0.0.13</title>
+            <pubDate>Sat, 26 Dec 2026 12:23:44 +0900</pubDate>
+            <sparkle:fullReleaseNotesLink>https://github.com/saroby/homebrew-snack/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>0.0.13</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/saroby/homebrew-snack/releases/download/v0.0.13/Snack-0.0.13.dmg" length="40312647" type="application/octet-stream" sparkle:edSignature="XSo4DcT9k8Dftj1W8r5/psN8040KYgCLEA2BTfttjN9UbiLJC/QPwAp+z0dc7XieqqsCg4APj5iBLSdhKTrPBQ=="/>
+        </item>
+        <item>
             <title>0.0.12</title>
             <pubDate>Tue, 03 Nov 2026 20:55:19 +0900</pubDate>
             <sparkle:fullReleaseNotesLink>https://github.com/saroby/homebrew-snack/releases</sparkle:fullReleaseNotesLink>
@@ -28,6 +38,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: z0G7/fD7rX+r/INCqGlJaBZseC1dCpBYe/LWJIjXUan7+R4ZC+dXjBxu2Px2NFx8ywXBXbEo6oiww8jtMY+EAQ==
-length: 2049
+edSignature: X37kVm1h+CQ6Qq5Gz3DP1oCm3tUYKXeH5Ohw5/3bkX/srZBWokmL2Qa+0bq25dlMigf/JxGgiqupS9cH8Ui2Bw==
+length: 2859
 -->
