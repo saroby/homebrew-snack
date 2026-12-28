@@ -63,15 +63,28 @@ and scheduled jobs are the things that keep them alive.
 
 ## Update or uninstall
 
+Starting with version 0.0.13, Snack uses Sparkle for in-app updates. Choose
+**업데이트 확인… (Check for Updates…)** from the Snack menu to check for and install
+updates.
+
+Alternatively, update through Homebrew:
+
 ```sh
 brew upgrade --cask saroby/snack/snack
-brew uninstall --cask saroby/snack/snack
-brew uninstall --zap --cask saroby/snack/snack  # also remove Snack app data
 ```
 
-Snack checks this repository's GitHub Releases and shows an in-app update notice. Homebrew
-remains the only updater, so the app on disk and Homebrew's installed-version record stay in
-sync.
+To uninstall the app:
+
+```sh
+brew uninstall --cask saroby/snack/snack
+```
+
+To uninstall the app and remove its local data, including its application support directory,
+use the following command instead:
+
+```sh
+brew uninstall --zap --cask saroby/snack/snack
+```
 
 ## Security and distribution
 
