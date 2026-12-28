@@ -19,10 +19,9 @@ cask "snack" do
     strategy :github_latest
   end
 
-  # Snack 은 스스로 교체하지 않는다. brew 가 유일한 업데이트 경로다.
-  # 앱 안의 배너는 새 버전을 "알릴" 뿐이고, 실제 교체는 `brew upgrade` 가 한다.
-  # 훗날 Sparkle 을 붙이면 여기에 `auto_updates true` 를 넣어야 한다 —
-  # 없으면 brew 가 Sparkle 이 갈아끼운 앱을 구버전으로 되돌린다.
+  # Snack 0.0.13 부터 Sparkle 로 앱 내 업데이트를 확인하고 설치할 수 있다.
+  # `auto_updates true` 는 Homebrew 에 앱이 자체 업데이트를 지원함을 알린다.
+  # Homebrew 를 통한 명시적 업데이트도 가능하다.
 
   depends_on macos: :sonoma
   depends_on arch: :arm64
